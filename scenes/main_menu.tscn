@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://xtxt6lgv2eqw"]
+
+[ext_resource type="Script" uid="uid://blvpmki81jndf" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="PackedScene" uid="uid://bj4e1and8cah4" path="res://scenes/fade_transition.tscn" id="2_bqqt6"]
+[ext_resource type="FontFile" uid="uid://b5t8n1fn80a68" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="3_wu84c"]
+[ext_resource type="Texture2D" uid="uid://xygn3f7b5puf" path="res://icon.svg" id="4_wu84c"]
+
+[node name="Main Menu" type="Node2D" unique_id=790300367]
+script = ExtResource("1_l6cm7")
+
+[node name="Fade_Transition" parent="." unique_id=1127983342 instance=ExtResource("2_bqqt6")]
+
+[node name="Fade_Timer" type="Timer" parent="Fade_Transition" unique_id=107997552]
+
+[node name="Buttton Manager" type="Control" parent="." unique_id=788516943]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Title" type="Label" parent="Buttton Manager" unique_id=1820451640]
+layout_mode = 0
+offset_left = 134.00003
+offset_top = 51.999996
+offset_right = 564.0
+offset_bottom = 87.0
+scale = Vector2(2.11291, 3.442514)
+theme_override_fonts/font = ExtResource("3_wu84c")
+theme_override_font_sizes/font_size = 32
+text = "Coin Collector"
+horizontal_alignment = 1
+
+[node name="Start" type="Button" parent="Buttton Manager" unique_id=548109899]
+layout_mode = 0
+offset_left = 465.99997
+offset_top = 248.0
+offset_right = 593.0
+offset_bottom = 282.0
+scale = Vector2(1.7358198, 2.2788868)
+theme_override_fonts/font = ExtResource("3_wu84c")
+theme_override_font_sizes/font_size = 24
+text = "Start"
+
+[node name="Quit" type="Button" parent="Buttton Manager" unique_id=1985918456]
+layout_mode = 0
+offset_left = 487.0
+offset_top = 439.0
+offset_right = 586.0
+offset_bottom = 473.0
+scale = Vector2(1.7733055, 2.546539)
+theme_override_fonts/font = ExtResource("3_wu84c")
+theme_override_font_sizes/font_size = 24
+text = "Quit"
+
+[node name="Settings" type="Button" parent="Buttton Manager" unique_id=740626693]
+layout_mode = 0
+offset_left = 426.0
+offset_top = 340.0
+offset_right = 622.0
+offset_bottom = 374.0
+scale = Vector2(1.584385, 2.454187)
+theme_override_fonts/font = ExtResource("3_wu84c")
+theme_override_font_sizes/font_size = 24
+text = "Settings"
+
+[node name="Menu" type="Panel" parent="Buttton Manager" unique_id=376621773]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 9.154175
+anchor_bottom = 4.815193
+offset_left = 300.0
+offset_top = 218.0
+offset_right = -26.166962
+offset_bottom = 65.39227
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(14.082318, 9.135245)
+
+[node name="Menu Title" type="Label" parent="Buttton Manager/Menu" unique_id=1227636654]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 12.0718775
+offset_top = 1.2041277
+offset_right = 131.07185
+offset_bottom = 25.204128
+grow_horizontal = 2
+scale = Vector2(0.09553974, 0.22164623)
+theme_override_fonts/font = ExtResource("3_wu84c")
+theme_override_font_sizes/font_size = 24
+text = "Options"
+
+[node name="Back" type="Button" parent="Buttton Manager/Menu" unique_id=744001784]
+layout_mode = 0
+offset_left = 14.770294
+offset_top = 31.745178
+offset_right = 102.770294
+offset_bottom = 62.74518
+scale = Vector2(0.11131973, 0.19651158)
+theme_override_fonts/font = ExtResource("3_wu84c")
+theme_override_font_sizes/font_size = 16
+text = "Back"
+
+[node name="Logo" type="Node" parent="." unique_id=2047850171]
+
+[node name="Icon" type="Sprite2D" parent="Logo" unique_id=912357747]
+position = Vector2(145, 409)
+scale = Vector2(1.9126228, 1.7986631)
+texture = ExtResource("4_wu84c")
+
+[node name="Icon2" type="Sprite2D" parent="Logo" unique_id=755659073]
+position = Vector2(1011, 409)
+scale = Vector2(1.912623, 1.7986631)
+texture = ExtResource("4_wu84c")
+
+[connection signal="timeout" from="Fade_Transition/Fade_Timer" to="." method="_on_fade_timer_timeout"]
+[connection signal="pressed" from="Buttton Manager/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Buttton Manager/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Buttton Manager/Settings" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="Buttton Manager/Menu/Back" to="." method="_on_back_pressed"]
