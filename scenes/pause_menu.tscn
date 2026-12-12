@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://c7icqbsml3ovm"]
+
+[ext_resource type="Script" uid="uid://b4yh88kd0ms1i" path="res://scripts/pause.gd" id="1_kukqi"]
+[ext_resource type="Shader" uid="uid://bx5yqyjllarl" path="res://shaders/blurScreen.gdshader" id="2_5d2l8"]
+[ext_resource type="FontFile" uid="uid://bkfltv0gawgvv" path="res://assets/fonts/PixelOperator8.ttf" id="3_7l7mv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8ln24"]
+shader = ExtResource("2_5d2l8")
+shader_parameter/lod = 0.0
+
+[sub_resource type="Animation" id="Animation_tpmbp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/lod")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_q7wjk"]
+resource_name = "blur"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:material:shader_parameter/lod")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.9090000431775]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PanelContainer:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0gdqj"]
+_data = {
+&"RESET": SubResource("Animation_tpmbp"),
+&"blur": SubResource("Animation_q7wjk")
+}
+
+[node name="Pause Menu" type="Control" unique_id=1418398278]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kukqi")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=362594799]
+material = SubResource("ShaderMaterial_8ln24")
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(28.766468, 16.045298)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=473596823]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -194.0
+offset_top = -171.0
+offset_right = -98.0
+offset_bottom = -118.999985
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3.835906, 5.9791183)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=506688869]
+layout_mode = 2
+
+[node name="Resume" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1503406683]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_7l7mv")
+text = "Resume"
+
+[node name="Quit" type="Button" parent="PanelContainer/VBoxContainer" unique_id=814942760]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_7l7mv")
+text = "Quit"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=412771908]
+libraries/ = SubResource("AnimationLibrary_0gdqj")
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

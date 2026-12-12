@@ -9,6 +9,7 @@
 [ext_resource type="FontFile" uid="uid://bkfltv0gawgvv" path="res://assets/fonts/PixelOperator8.ttf" id="6_gee14"]
 [ext_resource type="PackedScene" uid="uid://cf7hfys8a8q4b" path="res://scenes/enemy.tscn" id="6_p57ef"]
 [ext_resource type="Script" uid="uid://d3xilxqfpm3sw" path="res://scripts/game_manager.gd" id="8_0tnpc"]
+[ext_resource type="PackedScene" uid="uid://c7icqbsml3ovm" path="res://scenes/pause_menu.tscn" id="10_vtaks"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qhqgy"]
 texture = ExtResource("2_yqjtg")
@@ -336,7 +337,7 @@ autoplay = &"new_animation"
 
 [node name="Labels" type="Node" parent="." unique_id=841485940]
 
-[node name="Label" type="Label" parent="Labels" unique_id=1142667499]
+[node name="Controls" type="Label" parent="Labels" unique_id=1142667499]
 offset_left = -108.0
 offset_top = 15.0
 offset_right = -24.0
@@ -347,25 +348,9 @@ theme_override_font_sizes/font_size = 8
 text = "Jump - Space
 Move - WASD"
 
-[node name="Label2" type="Label" parent="Labels" unique_id=862746592]
-offset_left = 448.0
-offset_top = 6.0
-offset_right = 537.0
-offset_bottom = 33.0
-theme_override_colors/font_color = Color(0.115151286, 0.5467971, 0.9086819, 1)
-theme_override_fonts/font = ExtResource("6_gee14")
-theme_override_font_sizes/font_size = 8
-text = "Try not to fall"
-
-[node name="Label3" type="Label" parent="Labels" unique_id=1192300238]
-offset_left = 1193.0
-offset_top = -140.0
-offset_right = 1318.0
-offset_bottom = -113.0
-theme_override_colors/font_color = Color(0, 0.33598232, 4.519116, 1)
-theme_override_fonts/font = ExtResource("6_gee14")
-theme_override_font_sizes/font_size = 8
-text = "Just a little more..."
-
 [node name="enemy" parent="." unique_id=374708808 instance=ExtResource("6_p57ef")]
 position = Vector2(665, 100)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1607405557]
+
+[node name="Pause Menu" parent="CanvasLayer" unique_id=1418398278 instance=ExtResource("10_vtaks")]
