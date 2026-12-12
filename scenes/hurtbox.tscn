@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bx6a44pexc4xw"]
+
+[ext_resource type="Script" uid="uid://cd34ib3vhy5e0" path="res://scripts/hurtbox.gd" id="1_ksusc"]
+
+[node name="hurtbox" type="Area2D" unique_id=1568330302]
+script = ExtResource("1_ksusc")
+
+[node name="Timer" type="Timer" parent="." unique_id=722324579]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -2,7 +2,24 @@
 
 [ext_resource type="Script" uid="uid://clvoki25k2dep" path="res://scripts/enemy.gd" id="1_4ra3w"]
 [ext_resource type="Texture2D" uid="uid://d2kntrimatjvu" path="res://assets/sprites/slime_green.png" id="1_7p1mj"]
-[ext_resource type="PackedScene" uid="uid://de7k5dgtbn0ya" path="res://scenes/killzone.tscn" id="3_5uy6h"]
+[ext_resource type="PackedScene" uid="uid://bx6a44pexc4xw" path="res://scenes/hurtbox.tscn" id="3_4ra3w"]
+[ext_resource type="AudioStream" uid="uid://b2r6y7ih1buse" path="res://assets/sounds/hurt.wav" id="4_5uy6h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwavj"]
+atlas = ExtResource("1_7p1mj")
+region = Rect2(0, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nenq2"]
+atlas = ExtResource("1_7p1mj")
+region = Rect2(24, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_md484"]
+atlas = ExtResource("1_7p1mj")
+region = Rect2(48, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipns3"]
+atlas = ExtResource("1_7p1mj")
+region = Rect2(72, 48, 24, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_md0e3"]
 atlas = ExtResource("1_7p1mj")
@@ -24,6 +41,23 @@ region = Rect2(72, 24, 24, 24)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_xwavj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nenq2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_md484")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ipns3")
+}],
+"loop": 1,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_md0e3")
 }, {
 "duration": 1.0,
@@ -40,22 +74,22 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_c4w8v"]
-size = Vector2(10, 13)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5uy6h"]
+size = Vector2(9, 11.5)
 
 [node name="enemy" type="Node2D" unique_id=374708808]
 script = ExtResource("1_4ra3w")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1849329275]
 sprite_frames = SubResource("SpriteFrames_iywne")
-animation = &"idle"
+animation = &"hurt"
 autoplay = "idle"
 
-[node name="killzone" parent="." unique_id=648788000 instance=ExtResource("3_5uy6h")]
+[node name="hurtbox" parent="." unique_id=1568330302 instance=ExtResource("3_4ra3w")]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=1212314433]
-position = Vector2(0, 5)
-shape = SubResource("RectangleShape2D_c4w8v")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=1859761002]
+position = Vector2(0, 5.25)
+shape = SubResource("RectangleShape2D_5uy6h")
 
 [node name="RayCastRight" type="RayCast2D" parent="." unique_id=421408112]
 position = Vector2(1, 4)
@@ -64,3 +98,6 @@ target_position = Vector2(10, 0)
 [node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1884861019]
 position = Vector2(1, 4)
 target_position = Vector2(-12, 0)
+
+[node name="dmg_sound" type="AudioStreamPlayer" parent="." unique_id=76509346]
+stream = ExtResource("4_5uy6h")

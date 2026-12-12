@@ -17,6 +17,7 @@ func _on_start_pressed() -> void:
 # open settings menu
 func _on_options_pressed() -> void:
 	button_type = "settings"
+	# temporarily hide main menu to swap to settings
 	$"Buttton Manager/Menu".show()
 	$"Buttton Manager/Start".hide()
 	$"Buttton Manager/Quit".hide()
