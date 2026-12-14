@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://clvoki25k2dep" path="res://scripts/enemy.gd" id="1_4ra3w"]
 [ext_resource type="Texture2D" uid="uid://d2kntrimatjvu" path="res://assets/sprites/slime_green.png" id="1_7p1mj"]
 [ext_resource type="PackedScene" uid="uid://bx6a44pexc4xw" path="res://scenes/hurtbox.tscn" id="3_4ra3w"]
-[ext_resource type="AudioStream" uid="uid://b2r6y7ih1buse" path="res://assets/sounds/hurt.wav" id="4_5uy6h"]
+[ext_resource type="AudioStream" uid="uid://dbkg7fff7lw11" path="res://assets/sounds/explosion.wav" id="4_5uy6h"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xwavj"]
 atlas = ExtResource("1_7p1mj")
@@ -99,5 +99,5 @@ target_position = Vector2(10, 0)
 position = Vector2(1, 4)
 target_position = Vector2(-12, 0)
 
-[node name="dmg_sound" type="AudioStreamPlayer" parent="." unique_id=76509346]
+[node name="sfx_death" type="AudioStreamPlayer" parent="." unique_id=76509346]
 stream = ExtResource("4_5uy6h")

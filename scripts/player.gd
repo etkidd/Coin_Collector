@@ -2,8 +2,8 @@ extends CharacterBody2D
 
 # set constants for movement
 const SPEED = 130.0 # start at this speed
-const ACCELERATION = 300.0 # accelerate to this speed
-const FRICTION = 800.0 # slow player down
+const ACCELERATION = 300.0 # accelerate player
+const FRICTION = 400.0 # slow player down
 const JUMP_VELOCITY = -300.0 # jump speed
 
 # set player health
@@ -40,6 +40,7 @@ func _physics_process(delta: float) -> void:
 			animated_sprite.play("idle")
 		else:
 			animated_sprite.play("run")
+			
 	else: # if in air
 		animated_sprite.play("jump")
 	

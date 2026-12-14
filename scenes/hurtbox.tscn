@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://bx6a44pexc4xw"]
 
 [ext_resource type="Script" uid="uid://cd34ib3vhy5e0" path="res://scripts/hurtbox.gd" id="1_ksusc"]
+[ext_resource type="AudioStream" uid="uid://b2r6y7ih1buse" path="res://assets/sounds/hurt.wav" id="2_ppkhk"]
 
 [node name="hurtbox" type="Area2D" unique_id=1568330302]
 script = ExtResource("1_ksusc")
 
 [node name="Timer" type="Timer" parent="." unique_id=722324579]
+
+[node name="sfx_hurt" type="AudioStreamPlayer2D" parent="." unique_id=70894679]
+stream = ExtResource("2_ppkhk")
+bus = &"SFX"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
